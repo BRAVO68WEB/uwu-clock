@@ -2,7 +2,7 @@ import { Clock } from "@/components/Clock";
 import Background from "@/components/backgrounds";
 import { FullscreenButton } from "@/components/FullscreenButton";
 import SettingsToggle from "@/components/SettingsToggle";
-import RainSounds from "@/components/RainSounds";
+import AudioWidget from "@/components/AudioWidget";
 import FocusMode from "@/components/FocusMode";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ const Index = () => {
         setOpen((o) => !o);
       }
 
-      // Spacebar: toggle play/pause rain sounds
+      // Spacebar: toggle play/pause sounds
       // Ignore if typing in inputs or when modifiers are pressed
       const target = e.target as HTMLElement | null;
       const isEditable =
@@ -124,8 +124,8 @@ const Index = () => {
       {/* Settings Toggle */}
       <SettingsToggle onClick={() => setOpen(true)} />
 
-      {/* Rain Sounds */}
-      <RainSounds />
+      {/* Audio Widget (Rain / Spotify / None) */}
+      <AudioWidget />
 
       {/* Settings Modal (Ctrl/Cmd + B) */}
       <SettingsModal open={open} onOpenChange={setOpen} />

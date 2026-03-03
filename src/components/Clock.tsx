@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { toZonedTime } from "date-fns-tz";
 import { format } from "date-fns";
 import { AnimatedDigit } from "./AnimatedDigit";
 import { motion } from "framer-motion";
@@ -16,10 +17,13 @@ export const Clock = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const hours = format(time, "HH");
-  const minutes = format(time, "mm");
-  const seconds = format(time, "ss");
-  const dateStr = format(time, "EEEE, dd MMMM, yyyy");
+  const zonedTime = toZonedTime(time, settings.clock.timezone);
+
+  const hours = format(zonedTime, settings.clock.use24Hour ? "HH" : "hh");
+  const minutes = format(zonedTime, "mm");
+  const seconds = format(zonedTime, "ss");
+  const amPm = settings.clock.use24Hour ? null : format(zonedTime, "a");
+  const dateStr = format(zonedTime, "EEEE, dd MMMM, yyyy");
   const isOddSecond = parseInt(seconds) % 2 === 1;
   const separatorVisible = settings.clock.blinkSeparators ? isOddSecond : true;
 
@@ -82,9 +86,16 @@ export const Clock = () => {
             </div>
           </>
         )}
+
+        {/* AM/PM indicator for 12-hour mode */}
+        {amPm && (
+          <span className="text-[2rem] md:text-[3rem] lg:text-[4rem] font-display text-clock-separator leading-none self-end mb-2 md:mb-4 lg:mb-6">
+            {amPm}
+          </span>
+        )}
       </div>
     ),
-    [hours, minutes, seconds, separatorVisible, settings.clock.showSeconds],
+    [hours, minutes, seconds, amPm, separatorVisible, settings.clock.showSeconds],
   );
 
   const DateDisplay = useMemo(
