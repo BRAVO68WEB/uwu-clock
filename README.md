@@ -9,6 +9,7 @@
 - ⌚ Focus mode: Reduce distractions and improve focus.
 - 🌧️ Rain sounds: Enjoy the soothing sound of rain in the background.
 - 🌏 Responsive design: Works seamlessly on desktops, tablets, and mobile devices.
+- 🎧 Spotify Integration: Directly Play from your favorite Spotify Playlist (Requires Spotify Premium)
 
 ## Technologies Used
 

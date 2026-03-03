@@ -1,6 +1,6 @@
-const CACHE_NAME = "uwu-clock-v4";
-const STATIC_CACHE = "uwu-clock-static-v4";
-const DYNAMIC_CACHE = "uwu-clock-dynamic-v4";
+const CACHE_NAME = "uwu-clock-v5";
+const STATIC_CACHE = "uwu-clock-static-v5";
+const DYNAMIC_CACHE = "uwu-clock-dynamic-v5";
 
 // Assets to cache immediately - only files that actually exist
 const STATIC_ASSETS = [
