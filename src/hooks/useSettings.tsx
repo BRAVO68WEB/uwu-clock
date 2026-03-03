@@ -11,7 +11,7 @@ import { idbGet, idbSet } from "@/lib/settings-db";
 import { BackgroundOption } from "@/components/backgrounds";
 
 export type ThemeOption = "light" | "dark" | "system";
-export type SoundOption = "none" | "rain";
+export type SoundOption = "none" | "rain" | "spotify";
 export type PaletteOption =
   | "rose"
   | "violet"
@@ -25,16 +25,25 @@ export interface BackgroundSettings {
   type: (typeof BackgroundOption)[keyof typeof BackgroundOption];
 }
 
+export interface SpotifyPlaylistSelection {
+  selectedPlaylistId: string | null;
+  selectedPlaylistUri: string | null;
+  selectedPlaylistName: string | null;
+}
+
 export interface SoundSettings {
   type: SoundOption;
   volume: number; // 0..100
   autoplay: boolean;
+  spotify: SpotifyPlaylistSelection;
 }
 
 export interface ClockSettings {
   showSeconds: boolean;
   blinkSeparators: boolean;
   order: ClockOrder;
+  use24Hour: boolean;
+  timezone: string;
 }
 
 export interface SettingsState {
@@ -52,6 +61,11 @@ const DEFAULT_SETTINGS: SettingsState = {
     type: "rain",
     volume: 50,
     autoplay: false,
+    spotify: {
+      selectedPlaylistId: null,
+      selectedPlaylistUri: null,
+      selectedPlaylistName: null,
+    },
   },
   background: {
     type: BackgroundOption.Squares,
@@ -60,6 +74,8 @@ const DEFAULT_SETTINGS: SettingsState = {
     showSeconds: true,
     blinkSeparators: true,
     order: "time-date",
+    use24Hour: true,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   },
 };
 
@@ -87,8 +103,13 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
           setSettings({
             ...DEFAULT_SETTINGS,
             ...saved,
-            sound: { ...DEFAULT_SETTINGS.sound, ...saved.sound },
+            sound: {
+              ...DEFAULT_SETTINGS.sound,
+              ...saved.sound,
+              spotify: { ...DEFAULT_SETTINGS.sound.spotify, ...(saved.sound?.spotify ?? {}) },
+            },
             background: { ...DEFAULT_SETTINGS.background, ...saved.background },
+            clock: { ...DEFAULT_SETTINGS.clock, ...(saved.clock ?? {}) },
           });
         }
       } catch (e) {
@@ -130,7 +151,11 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
           setSettings({
             ...DEFAULT_SETTINGS,
             ...saved,
-            sound: { ...DEFAULT_SETTINGS.sound, ...saved.sound },
+            sound: {
+              ...DEFAULT_SETTINGS.sound,
+              ...saved.sound,
+              spotify: { ...DEFAULT_SETTINGS.sound.spotify, ...(saved.sound?.spotify ?? {}) },
+            },
             background: { ...DEFAULT_SETTINGS.background, ...saved.background },
             clock: { ...DEFAULT_SETTINGS.clock, ...(saved.clock ?? {}) },
           });
